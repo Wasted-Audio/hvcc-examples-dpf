@@ -20,7 +20,7 @@ jobs:
     container:
       image: ubuntu:20.04
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Cache python3.10
         with:
           path: /opt/python3.10
