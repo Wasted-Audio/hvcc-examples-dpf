@@ -6,7 +6,7 @@ on:
     types: [nightly]
 
 env:
-  HVCC_COMMIT_HASH: "${{ github.event.client_payload.nightly && github.event.client_payload.branch || '6fa166d06370833ccb97e851cf78d7d43532194a' }}"
+  HVCC_COMMIT_HASH: "${{ github.event.client_payload.nightly && github.event.client_payload.branch || 'b4de60e78eccbcc7ce00f1dcb980889b32052d7c' }}"
   CACHE_VERSION: 3
   DEBIAN_FRONTEND: noninteractive
   GIT_LFS_SKIP_SMUDGE: 1
@@ -15,12 +15,12 @@ jobs:
   linux:
     strategy:
       matrix:
-        target: [linux-arm64, linux-armhf, linux-i686, linux-riscv64, linux-x86_64]
+        target: [linux-arm64, linux-armhf, linux-i686, linux-x86_64]
     runs-on: ubuntu-latest
     container:
       image: ubuntu:20.04
     steps:
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         name: Cache python3.10
         with:
           path: /opt/python3.10
